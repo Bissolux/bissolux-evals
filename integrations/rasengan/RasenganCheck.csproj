@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>RasenganCheck</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+  <Target Name="RequireRasenganCore" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(RasenganCore)' == '' or !Exists('$(RasenganCore)')"
+           Text="Supply the trusted local library via -p:RasenganCore=.../Rasengan.Core.dll" />
+  </Target>
+  <ItemGroup>
+    <Reference Include="Rasengan.Core">
+      <HintPath>$(RasenganCore)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
